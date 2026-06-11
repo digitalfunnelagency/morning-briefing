@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morning Brief — Marketing & AI Daily</title>
+  <meta name="description" content="A daily aggregated brief of SEO, digital marketing, expert analysis, and agentic AI news." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #FAF8F3;
+      --paper-warm: #F2EFE6;
+      --ink: #15171C;
+      --ink-soft: #3A3A42;
+      --muted: #76737D;
+      --rule: #E4DFD3;
+      --card-bg: #FFFFFF;
+      --card-border: #ECE7DB;
+      --seo: #1B3D2F;
+      --seo-tint: #E3EDE7;
+      --expert: #7A2424;
+      --expert-tint: #F1E2E2;
+      --ai: #C4452B;
+      --ai-tint: #F7E2D9;
+      --font-display: 'Fraunces', 'Times New Roman', serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', 'SF Mono', Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .masthead {
+      border-bottom: 1px solid var(--rule);
+      padding: 28px 0 20px;
+      position: sticky;
+      top: 0;
+      background: var(--paper);
+      z-index: 50;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .masthead-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 34px;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      font-variation-settings: "opsz" 96;
+    }
+    .brand span { color: var(--ai); font-style: italic; }
+    .meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .meta-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--seo);
+      display: inline-block;
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+    .tabs { display: flex; gap: 4px; margin-top: 20px; flex-wrap: wrap; }
+    .tab {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+    .tab:hover { color: var(--ink); }
+    .tab.active { background: var(--ink); color: var(--paper); }
+    .tab-count { font-size: 10px; margin-left: 6px; opacity: 0.7; }
+    main { padding: 40px 0 80px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px 24px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(21, 23, 28, 0.08);
+    }
+    .card-image {
+      aspect-ratio: 16 / 9;
+      background: var(--paper-warm);
+      overflow: hidden;
+      position: relative;
+    }
+    .card-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .card:hover .card-image img { transform: scale(1.04); }
+    .card-image.fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .card-image.fallback .fallback-label {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 1.1;
+      color: white;
+      letter-spacing: -0.01em;
+      font-variation-settings: "opsz" 96;
+    }
+    .card-body {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .category-tag {
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 500;
+    }
+    .category-tag.seo { background: var(--seo-tint); color: var(--seo); }
+    .category-tag.expert { background: var(--expert-tint); color: var(--expert); }
+    .category-tag.ai { background: var(--ai-tint); color: var(--ai); }
+    .card-headline {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin: 4px 0 0;
+      font-variation-settings: "opsz" 24;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-summary {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-readmore {
+      margin-top: auto;
+      padding-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-readmore::after { content: "→"; transition: transform 0.2s ease; }
+    .card:hover .card-readmore::after { transform: translateX(3px); }
+    .status {
+      text-align: center;
+      padding: 80px 24px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--ink);
+      margin-right: 8px;
+      animation: blink 1.2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:.3} 50%{opacity:1} }
+    .error-box {
+      background: var(--paper-warm);
+      border: 1px solid var(--rule);
+      padding: 28px;
+      border-radius: 6px;
+      margin: 40px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .error-box code {
+      font-family: var(--font-mono);
+      background: var(--paper);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 32px 0 48px;
+      margin-top: 60px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    footer .footer-meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
+      .brand { font-size: 28px; }
+      .grid { grid-template-columns: 1fr; gap: 24px; }
+      main { padding: 28px 0 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-row">
+        <div class="brand">Morning <span>Brief</span></div>
+        <div class="meta">
+          <span class="meta-dot"></span>
+          <span id="date-display"></span>
+          <span id="status-display">Loading feeds…</span>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-filter="all">All <span class="tab-count" id="count-all"></span></button>
+        <button class="tab" data-filter="seo">Marketing &amp; SEO <span class="tab-count" id="count-seo"></span></button>
+        <button class="tab" data-filter="expert">Expert Analysis <span class="tab-count" id="count-expert"></span></button>
+        <button class="tab" data-filter="ai">AI &amp; LLMs <span class="tab-count" id="count-ai"></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div id="content">
+        <div class="status">
+          <span class="status-dot"></span>Fetching the latest from 21 sources…
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>Personal news aggregator · Built with RSS · Updates on each visit.</div>
+      <div class="footer-meta" id="footer-meta">—</div>
+    </div>
+  </footer>
+
+  <script>
+    const API_KEY = '6ydgevzhnny4mqzh0tm3dvtnanmxoos2xoym97wx';
+    const ITEMS_PER_FEED = 4;
+
+    const FEEDS = [
+      { url: 'https://searchengineland.com/feed',          name: 'Search Engine Land',     short: 'SEL',  category: 'seo', color: '#1B3D2F' },
+      { url: 'https://www.searchenginejournal.com/feed/',  name: 'Search Engine Journal',  short: 'SEJ',  category: 'seo', color: '#264D3D' },
+      { url: 'https://www.seroundtable.com/atom.xml',      name: 'Search Engine Roundtable', short: 'SER', category: 'seo', color: '#1B3D2F' },
+      { url: 'https://www.semrush.com/blog/feed/',         name: 'Semrush Blog',           short: 'SR',   category: 'seo', color: '#2F5B47' },
+      { url: 'https://moz.com/posts/rss',                  name: 'Moz Blog',               short: 'Moz',  category: 'seo', color: '#264D3D' },
+      { url: 'https://www.ppchero.com/feed/',              name: 'PPC Hero',               short: 'PPC',  category: 'seo', color: '#2F5B47' },
+      { url: 'https://www.socialmediatoday.com/rss.xml',   name: 'Social Media Today',     short: 'SMT',  category: 'seo', color: '#1B3D2F' },
+      { url: 'https://cxl.com/blog/feed/',                 name: 'CXL (CRO)',              short: 'CXL',  category: 'seo', color: '#264D3D' },
+      { url: 'https://www.prdaily.com/feed/',              name: 'PR Daily',               short: 'PRD',  category: 'seo', color: '#2F5B47' },
+      { url: 'https://www.mariehaynes.com/feed/',          name: 'Marie Haynes',           short: 'MH',   category: 'expert', color: '#7A2424' },
+      { url: 'https://www.gsqi.com/marketing-blog/feed/',  name: 'Glenn Gabe (GSQi)',      short: 'GSQ',  category: 'expert', color: '#8A2D2D' },
+      { url: 'https://www.aleydasolis.com/en/feed/',       name: 'Aleyda Solis',           short: 'AS',   category: 'expert', color: '#7A2424' },
+      { url: 'https://www.amsive.com/feed/',               name: 'Lily Ray (Amsive)',      short: 'LR',   category: 'expert', color: '#8A2D2D' },
+      { url: 'https://sparktoro.com/blog/feed/',           name: 'Rand Fishkin',           short: 'RF',   category: 'expert', color: '#7A2424' },
+      { url: 'https://zyppy.com/seo/feed/',                name: 'Cyrus Shepard',          short: 'CS',   category: 'expert', color: '#8A2D2D' },
+      { url: 'https://www.kevin-indig.com/feed/',          name: 'Kevin Indig',            short: 'KI',   category: 'expert', color: '#7A2424' },
+      { url: 'https://www.anthropic.com/news/rss.xml',     name: 'Anthropic',              short: 'ANT',  category: 'ai', color: '#C4452B' },
+      { url: 'https://openai.com/news/rss.xml',            name: 'OpenAI',                 short: 'OAI',  category: 'ai', color: '#D45A3B' },
+      { url: 'https://deepmind.google/blog/rss.xml',       name: 'Google DeepMind',        short: 'DM',   category: 'ai', color: '#C4452B' },
+      { url: 'https://huggingface.co/blog/feed.xml',       name: 'Hugging Face',           short: 'HF',   category: 'ai', color: '#D45A3B' },
+      { url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml', name: 'The Verge AI', short: 'VRG', category: 'ai', color: '#C4452B' }
+    ];
+
+    const CATEGORY_LABEL = { seo: 'SEO & Marketing', expert: 'Expert Analysis', ai: 'AI & LLMs' };
+
+    function stripHtml(html) {
+      if (!html) return '';
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+    }
+    function extractImage(item) {
+      if (item.thumbnail && item.thumbnail.startsWith('http')) return item.thumbnail;
+      if (item.enclosure && item.enclosure.link && /\.(jpg|jpeg|png|webp|gif)/i.test(item.enclosure.link)) return item.enclosure.link;
+      const html = (item.content || item.description || '');
+      const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+      if (match && match[1]) return match[1];
+      return null;
+    }
+    function timeAgo(date) {
+      const diff = (Date.now() - date.getTime()) / 1000;
+      if (diff < 3600) return Math.max(1, Math.floor(diff / 60)) + 'm ago';
+      if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+      if (diff < 86400 * 7) return Math.floor(diff / 86400) + 'd ago';
+      return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    }
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function truncate(text, max) {
+      if (!text) return '';
+      if (text.length <= max) return text;
+      return text.slice(0, max).trim() + '…';
+    }
+    async function fetchFeed(feed) {
+      const url = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}&api_key=${API_KEY}&count=${ITEMS_PER_FEED}`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data.status !== 'ok' || !Array.isArray(data.items)) return [];
+        return data.items.map(item => ({
+          title: item.title || '(untitled)',
+          link: item.link,
+          pubDate: item.pubDate ? new Date(item.pubDate.replace(' ', 'T') + 'Z') : new Date(),
+          summary: truncate(stripHtml(item.description || item.content || ''), 180),
+          image: extractImage(item),
+          source: feed.name,
+          short: feed.short,
+          color: feed.color,
+          category: feed.category
+        }));
+      } catch (err) {
+        console.warn('Feed failed:', feed.name, err.message);
+        return [];
+      }
+    }
+    async function fetchAll() {
+      const results = await Promise.all(FEEDS.map(fetchFeed));
+      const merged = results.flat();
+      merged.sort((a, b) => b.pubDate - a.pubDate);
+      return merged;
+    }
+    function cardHtml(item) {
+      const safeSource = escapeHtml(item.source);
+      const fallbackTile = `<div class="card-image fallback" style="background:${item.color};"><div class="fallback-label">${safeSource}</div></div>`;
+      const onerror = `const p=this.parentElement;p.classList.add('fallback');p.style.background='${item.color}';p.innerHTML='<div class=&quot;fallback-label&quot;>${safeSource}</div>';`;
+      const imageBlock = item.image
+        ? `<div class="card-image"><img src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="${onerror}"></div>`
+        : fallbackTile;
+      return `
+        <a class="card" href="${escapeHtml(item.link)}" target="_blank" rel="noopener" data-category="${item.category}">
+          ${imageBlock}
+          <div class="card-body">
+            <div class="card-eyebrow">
+              <span class="category-tag ${item.category}">${CATEGORY_LABEL[item.category]}</span>
+              <span>${escapeHtml(item.source)} · ${timeAgo(item.pubDate)}</span>
+            </div>
+            <h2 class="card-headline">${escapeHtml(item.title)}</h2>
+            <p class="card-summary">${escapeHtml(item.summary)}</p>
+            <div class="card-readmore">Read article</div>
+          </div>
+        </a>
+      `;
+    }
+    function render(items) {
+      const content = document.getElementById('content');
+      if (!items.length) {
+        content.innerHTML = `<div class="error-box"><strong>No articles loaded.</strong><br>This usually means the API key is missing or invalid. Edit <code>index.html</code>, set the <code>API_KEY</code> value, then refresh.</div>`;
+        return;
+      }
+      content.innerHTML = `<div class="grid">${items.map(cardHtml).join('')}</div>`;
+    }
+    function applyFilter(filter, allItems) {
+      const filtered = filter === 'all' ? allItems : allItems.filter(i => i.category === filter);
+      render(filtered);
+    }
+    function updateCounts(items) {
+      document.getElementById('count-all').textContent = items.length;
+      document.getElementById('count-seo').textContent = items.filter(i => i.category === 'seo').length;
+      document.getElementById('count-expert').textContent = items.filter(i => i.category === 'expert').length;
+      document.getElementById('count-ai').textContent = items.filter(i => i.category === 'ai').length;
+    }
+    function updateMasthead(items) {
+      const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('date-display').textContent = today;
+      document.getElementById('status-display').textContent = `${items.length} stories loaded`;
+      document.getElementById('footer-meta').textContent = `${FEEDS.length} sources · refreshed ${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
+    }
+
+    let allItems = [];
+    async function init() {
+      if (!API_KEY || API_KEY === 'PASTE_YOUR_RSS2JSON_API_KEY_HERE') {
+        document.getElementById('content').innerHTML = `<div class="error-box"><strong>Setup needed.</strong><br>Edit this file, find <code>const API_KEY = 'PASTE_YOUR_RSS2JSON_API_KEY_HERE'</code>, and replace the placeholder with your RSS2JSON key from <a href="https://rss2json.com/me/api_key" target="_blank">rss2json.com</a>. Save and refresh.</div>`;
+        document.getElementById('status-display').textContent = 'API key not set';
+        return;
+      }
+      allItems = await fetchAll();
+      updateCounts(allItems);
+      updateMasthead(allItems);
+      render(allItems);
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          applyFilter(tab.dataset.filter, allItems);
+        });
+      });
+    }
+    init();
+  </script>
+</body>
+</html>
